@@ -1,0 +1,463 @@
+﻿@import "./fonts.css";
+@import "tailwindcss";
+
+/* ── Токены DESIGN.md ─────────────────────────────────────────────── */
+@theme {
+  --color-primary: #d82d26; /* акцентный красный */
+  --color-ink: #171717; /* чёрный */
+  --color-navy: #172d49; /* тёмно-синий */
+  --color-ochre: #f5d08a; /* бежевый/охра */
+  --color-paper: #f1e8d4; /* молочный фон */
+  --color-white: #ffffff;
+
+  --font-heading: "Actay Wide", "Inter", Arial, sans-serif;
+  --font-body: "Actay", "Inter", Arial, sans-serif;
+
+  --text-4xl: 2.5rem; /* H1 40px на мобильных, 48px на десктопе (text-4xl md:text-5xl) */
+  --text-4xl--line-height: 1.05;
+
+  --radius-none: 0px;
+
+  --header-h: 112px;
+}
+
+/* ── База ─────────────────────────────────────────────────────────── */
+/* отступ якорей задаётся через scroll-margin-top у section[id] */
+
+/* Рендеринг фирменных шрифтов: оставляем стандартное сглаживание браузера
+   (font-smoothing: auto), чтобы на Windows Actay Regular на бумажном фоне
+   не истончался и горизонтальные перемычки букв не выглядели «надкусанными».
+   font-synthesis: none — браузер не сгущает и не наклоняет буквы сам: все
+   использованные веса и стили (700/400) покрыты реальными файлами (см. src/fonts.css). */
+html {
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px — единая шкала основного текста */
+  font-weight: 400;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+/* Исключение из font-synthesis: у Actay (без Wide) нет файла Bold,
+   а жирные выделения ключевых цифр и телефонов — часть дизайн-системы
+   (DESIGN.md, Typography). Разрешаем только синтез ВЕСА (наклон — нет):
+   там, где есть настоящий Bold (Actay Wide), синтез всё равно не
+   применяется — приоритет у реального файла. */
+.font-bold,
+strong,
+b,
+th {
+  font-synthesis: weight;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+h1 {
+  line-height: 1.05;
+}
+h2 {
+  line-height: 1.1;
+}
+
+/* Actay на тёмно-синем/угольном фоне: без истончающего сглаживания,
+   чтобы тонкие перемычки букв не обрезались на Windows. */
+.bg-navy,
+.bg-ink,
+[class~="bg-[#172D49]"] {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* <main> получает фокус программно при смене страницы/якоря — это не должно
+   рисовать рамку вокруг всей страницы и красную линию над подвалом. */
+#main:focus,
+#main:focus-visible {
+  outline: none !important;
+}
+
+/* Якоря учитывают закреплённую шапку ~114px (112 + 2px граница) */
+:where(section[id], [data-anchor]) {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+::selection {
+  background: var(--color-ochre);
+  color: var(--color-ink);
+}
+
+/* ── Приёмы айдентики ─────────────────────────────────────────────── */
+/* Штамп-ярлык / мелкий подзаголовок: Actay Wide Bold, 13px, капс, разрядка 0.05em */
+.stamp {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+/* Плоские бейджи-плашки: Actay (Regular-начертание с доступным весом),
+   13px — только на светлых/красных/цветных плашках, не тонким на тёмном. */
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-ochre);
+  color: var(--color-ink);
+  padding: 5px 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  font-synthesis: weight;
+}
+.stamp-badge--navy {
+  background: var(--color-navy);
+  color: var(--color-paper);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+.stamp-badge--red {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+.stamp-badge--ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+/* Мелкие подзаголовки блоков и карточек: Actay Wide Bold, 14px, капс, разрядка 0.05em */
+.subhead {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Второстепенные служебные подписи: Actay Regular (weight 400) */
+.service {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Подвал на тёмно-синем фоне: отключаем истончающее сглаживание Windows,
+   разрешаем синтез веса 500, убираем верхнюю красную кромку. Мелкий текст
+   набран системным экранным гротеском — у Actay тонкие перемычки на тёмном. */
+.footer-surface {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  font-synthesis: weight;
+  border-top: 0 !important;
+}
+
+/* Смена сторон плитки каталога — GPU-анимация появления (opacity + translate-y). */
+.program-tile .stamp-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
+  padding: 4px 12px;
+}
+.program-tile .stamp-badge--navy,
+.program-tile .stamp-badge--red {
+  color: var(--color-paper);
+}
+.program-tile-title,
+.program-tile-title--wide,
+.program-tile h3 {
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.program-tile-title {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.2;
+}
+/* Фокус внутри плитки: цвет текущей плоскости читается на любом тоне,
+   кольцо рисуется внутрь, чтобы его не срезали стыки сетки. */
+.program-tile button:focus-visible,
+.program-tile .tile-face:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+.program-tile-title--wide {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.2;
+}
+
+/* Раскрытие карточки (motion.base; без opacity — контент всегда читаем) */
+.reveal {
+  animation: reveal 180ms ease-out;
+}
+@keyframes reveal {
+  from {
+    transform: translateY(10px);
+  }
+}
+
+/* ── Режим «Для слабовидящих» ─────────────────────────────────────── */
+html.a11y-fs-lg {
+  font-size: 112.5%;
+}
+html.a11y-fs-xl {
+  font-size: 125%;
+}
+
+/* Шапка, мобильное меню и панель настроек для слабовидящих не
+   масштабируются вместе с основным текстом: фиксируем размерную шкалу
+   Tailwind (--spacing и текстовые токены) в px на этих поддеревьях. */
+.site-chrome,
+.a11y-panel {
+  --spacing: 4px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+  font-size: 14px;
+}
+
+/* «Чёрным по белому»: строгий монохром — белые плоскости, чёрный текст и
+   чёткие чёрные границы у всех элементов интерфейса. */
+html.a11y-contrast-bw {
+  color-scheme: light;
+  --color-primary: #000000;
+  --color-ink: #000000;
+  --color-navy: #000000;
+  --color-ochre: #ffffff;
+  --color-paper: #ffffff;
+  --color-white: #ffffff;
+}
+html.a11y-contrast-bw .deco-layer {
+  display: none;
+}
+html.a11y-contrast-bw a {
+  text-decoration: underline;
+}
+html.a11y-contrast-bw :where(
+  [class*="bg-paper"],
+  [class*="bg-ochre"],
+  [class*="bg-navy"],
+  [class*="bg-primary"],
+  [class*="bg-ink"]
+) {
+  background-color: #ffffff !important;
+}
+html.a11y-contrast-bw,
+html.a11y-contrast-bw * {
+  color: #000000 !important;
+}
+html.a11y-contrast-bw :where([class*="border-"]) {
+  border-color: #000000 !important;
+}
+html.a11y-contrast-bw :where(
+  div,
+  article,
+  aside,
+  details,
+  p,
+  nav,
+  section,
+  footer
+)[class~="bg-ochre"],
+html.a11y-contrast-bw :where(
+  div,
+  article,
+  aside,
+  details,
+  p,
+  nav,
+  section,
+  footer
+)[class~="bg-navy"] {
+  border: 2px solid #000000 !important;
+}
+html.a11y-contrast-bw footer {
+  border-top: 2px solid #000000 !important;
+}
+html.a11y-contrast-bw .stamp-badge {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+html.a11y-contrast-bw [data-accent],
+html.a11y-contrast-bw [data-accent-tag] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+html.a11y-contrast-bw [data-accent-tag] {
+  border: 2px solid #000000 !important;
+}
+html.a11y-contrast-bw [data-accent] * {
+  color: inherit !important;
+}
+html.a11y-contrast-bw thead tr {
+  border-bottom: 2px solid #000000 !important;
+}
+html.a11y-contrast-bw [aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+html.a11y-contrast-bw ::selection {
+  background: #000000;
+  color: #ffffff;
+}
+html.a11y-contrast-bw img.site-logo {
+  filter: grayscale(1) contrast(1.25);
+}
+
+/* «Белым по чёрному»: строгая обратная схема — чёрные плоскости,
+   белый текст и белые границы у всех элементов интерфейса. */
+html.a11y-contrast-wb {
+  color-scheme: dark;
+  --color-primary: #ffffff;
+  --color-ink: #ffffff;
+  --color-navy: #ffffff;
+  --color-ochre: #ffffff;
+  --color-paper: #000000;
+  --color-white: #ffffff;
+}
+html.a11y-contrast-wb .deco-layer {
+  display: none;
+}
+html.a11y-contrast-wb a {
+  text-decoration: underline;
+}
+html.a11y-contrast-wb :where(
+  [class*="bg-paper"],
+  [class*="bg-ochre"],
+  [class*="bg-navy"],
+  [class*="bg-primary"],
+  [class*="bg-ink"]
+) {
+  background-color: #000000 !important;
+}
+html.a11y-contrast-wb,
+html.a11y-contrast-wb * {
+  color: #ffffff !important;
+}
+html.a11y-contrast-wb :where([class*="border-"]) {
+  border-color: #ffffff !important;
+}
+html.a11y-contrast-wb :where(
+  div,
+  article,
+  aside,
+  details,
+  p,
+  nav,
+  section,
+  footer
+)[class~="bg-ochre"],
+html.a11y-contrast-wb :where(
+  div,
+  article,
+  aside,
+  details,
+  p,
+  nav,
+  section,
+  footer
+)[class~="bg-navy"] {
+  border: 2px solid #ffffff !important;
+}
+html.a11y-contrast-wb footer {
+  border-top: 2px solid #ffffff !important;
+}
+html.a11y-contrast-wb .stamp-badge {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+html.a11y-contrast-wb [data-accent],
+html.a11y-contrast-wb [data-accent-tag] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+html.a11y-contrast-wb [data-accent-tag] {
+  border: 2px solid #ffffff !important;
+}
+html.a11y-contrast-wb [data-accent] * {
+  color: inherit !important;
+}
+html.a11y-contrast-wb thead tr {
+  border-bottom: 2px solid #ffffff !important;
+}
+html.a11y-contrast-wb [aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+html.a11y-contrast-wb ::selection {
+  background: #ffffff;
+  color: #000000;
+}
+html.a11y-contrast-wb img.site-logo {
+  filter: grayscale(1) contrast(1.25);
+}
+
+html.a11y-no-anim *,
+html.a11y-no-anim *::before,
+html.a11y-no-anim *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ── Reduced motion (13.1) ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Скрытый текст для скринридеров */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+

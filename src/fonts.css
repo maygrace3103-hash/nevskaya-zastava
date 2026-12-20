@@ -1,0 +1,48 @@
+/* Actay — фирменное семейство айдентики МНЗ (DESIGN.md, раздел Typography).
+   Источник: пользовательская установка Windows / архив Actay.zip (Downloads).
+   Форматы: .woff2 (сжатые копии тех же файлов, контуры не изменялись)
+   подключаются приоритетно; .otf (OpenType CFF, format("opentype"))
+   остаётся резервным. Пути ведут в public/fonts/.
+   Используются два начертания: 700 Wide Bold / 400 Regular.
+   Тонкие начертания (weight 200) в проекте не подключаются. */
+
+@font-face {
+  font-family: "Actay Wide";
+  src:
+    url("/fonts/ActayWide-Bold.woff2") format("woff2"),
+    url("/fonts/ActayWide-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Actay Wide";
+  src:
+    url("/fonts/ActayWide-BoldItalic.woff2") format("woff2"),
+    url("/fonts/ActayWide-BoldItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Actay";
+  src:
+    url("/fonts/Actay-Regular.woff2") format("woff2"),
+    url("/fonts/Actay-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Actay";
+  src:
+    url("/fonts/Actay-RegularItalic.woff2") format("woff2"),
+    url("/fonts/Actay-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
