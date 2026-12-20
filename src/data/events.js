@@ -52,7 +52,7 @@ export const events = typografRuFields([
       en: "Groups of 5–8 people can arrange an individual date and time by phone 362-18-10.",
     },
     cta: { kind: "buy", url: BUY_URL, label: { ru: "Купить билет", en: "Buy a ticket" } },
-    poster: "/afisha/Frame_newyear_program_post.png", /* новый постер новогодней программы */
+    poster: "/afisha/013aa366-57a0-4547-87be-0f5302622c01.png", /* новый постер новогодней программы */
   },
   {
     id: "kak-sobrat-novygod",

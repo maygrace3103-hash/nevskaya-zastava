@@ -33,7 +33,7 @@
 ├── .github/workflows/deploy.yml # CI/CD: сборка и публикация на GitHub Pages
 ├── public/
 │   ├── fonts/                  # Actay Regular / Actay Wide Bold (.woff2 + .otf), COPYRIGHT.txt
-│   ├── afisha/                 # афиши и обложки событий (Frame_newyear_program_post.png, Frame_collect_newyear_02-3.png, afisha-3.jpg, afisha-4.jpg)
+│   ├── afisha/                 # афиши и обложки событий (013aa366-57a0-4547-87be-0f5302622c01.png, Frame_collect_newyear_02-3.png, afisha-3.jpg, afisha-4.jpg)
 │   ├── patterns/               # библиотека фирменных паттернов (референсы)
 │   ├── programs/overview.jpg   # фото витрины для блока обзорной экскурсии
 │   ├── museum.jpg              # фото дома музея
