@@ -2,7 +2,8 @@
 
 Адаптивный сайт-прототип историко-краеведческого музея «Невская застава» (Санкт-Петербург, Ново-Александровская ул., 23). Сайт рассказывает о деревянном доме 1894 года, тактильной экспозиции и «Архивной картотеке музея», помогает спланировать визит, знакомит с правилами посещения и доступностью, а также показывает экскурсии, пешеходные маршруты, детские программы и афишу событий.
 
-**Опубликованный сайт:** [https://&lt;owner&gt;.github.io/nevskaya-zastava/](https://<owner>.github.io/nevskaya-zastava/) — адрес формируется после первого деплоя через GitHub Actions (шаблон `https://<owner>.github.io/<repo-name>/`).
+**Опубликованный сайт:** [https://maygrace3103-hash.github.io/nevskaya-zastava/](https://maygrace3103-hash.github.io/nevskaya-zastava/)  
+**Репозиторий:** [https://github.com/maygrace3103-hash/nevskaya-zastava](https://github.com/maygrace3103-hash/nevskaya-zastava)
 
 ## Возможности
 
