@@ -66,7 +66,7 @@ export const events = typografRuFields([
       en: "45 minutes; a group of 15–30 children (split into 2 parts). Season: December 8 – end of January.",
     },
     cta: { kind: "phone", url: PHONE_TEL, label: { ru: "Записаться по телефону", en: "Book by phone" } },
-    poster: "/afisha/afisha-2.png", /* официальная афиша с nevzastava.ru */
+    poster: "/afisha/Frame_collect_newyear_02-3.png", /* новый постер программы «Как собрать Новый год» */
   },
 ]);
 
